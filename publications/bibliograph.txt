@@ -1,4 +1,4 @@
-# DigiÉire Research Lab — publications, talks and outputs
+# DigiÉire Lab — publications, talks and outputs
 # =============================================================================
 # This file is the SOURCE OF TRUTH for the Publications page. It is meant to be
 # edited by hand; nothing generates it.

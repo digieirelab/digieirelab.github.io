@@ -67,13 +67,13 @@ const PAGES=[['index.html','Project DigiÉire'],
     const desc=(d.querySelector('meta[name=description]')||{}).content||'';
     ok(!/[{}]/.test(desc),'no unresolved placeholder in the description',desc);
     const brand=d.querySelector('.brand .brand-text i');
-    ok(brand && brand.textContent.trim()==='Research Lab',
+    ok(brand && brand.textContent.trim()==='Lab',
        'logo uses the short form',brand&&brand.textContent.trim());
     const fb=d.querySelector('.foot-brand');
-    ok(fb && fb.textContent.trim()==='DigiÉire Research Lab',
+    ok(fb && fb.textContent.trim()==='DigiÉire Lab',
        'the footer names the lab in one line',fb&&fb.textContent.trim());
     ok(fb && !/Project/.test(fb.textContent),'and does not call it a project');
-    ok(fb && /Research Lab/.test(fb.textContent),
+    ok(fb && fb.textContent.trim().endsWith(brand.textContent.trim()),
        'footer brand matches the logo',fb&&fb.textContent.replace(/\s+/g,' ').trim());
     ok(!/What is published, and what is not/.test(d.body.textContent),
        'publication notice dropped');
@@ -87,7 +87,7 @@ const PAGES=[['index.html','Project DigiÉire'],
     if (p==='index.html') {
       ok(d.querySelectorAll('.cards .card').length===0,'section cards dropped');
       const h1=d.querySelector('.hero h1');
-      ok(h1 && h1.firstChild.textContent.trim()==='DigiÉire Research Lab',
+      ok(h1 && h1.firstChild.textContent.trim()==='DigiÉire Lab',
          'hero names the research lab',h1&&h1.firstChild.textContent.trim());
       ok(/A digital twin of Ireland/i.test(d.querySelector('.hero .eyebrow').textContent),
          'eyebrow unchanged');
@@ -115,7 +115,7 @@ const PAGES=[['index.html','Project DigiÉire'],
       ok(secs.length===2,'a collaboration section and an acknowledgements one',secs.length);
       const collab=secs[0];
       ok(/Collaboration/.test(collab.textContent)&&/GLOWB Project/.test(collab.textContent)
-         &&/Insight SFI/.test(collab.textContent),'names the collaborators',
+         &&/The Atlantic Edge/.test(collab.textContent),'names the collaborators',
          collab.textContent.replace(/\s+/g,' ').trim().slice(0,140));
       ok(collab.querySelectorAll('.ack-item').length===2,'two collaborators',
          collab.querySelectorAll('.ack-item').length);
