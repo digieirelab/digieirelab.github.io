@@ -66,15 +66,12 @@ const PAGES=[['index.html','Project DigiÉire'],
     // stale hand-written count is a failure, not a cosmetic slip.
     const desc=(d.querySelector('meta[name=description]')||{}).content||'';
     ok(!/[{}]/.test(desc),'no unresolved placeholder in the description',desc);
-    const brand=d.querySelector('.brand .brand-text i');
-    ok(brand && brand.textContent.trim()==='Lab',
-       'logo uses the short form',brand&&brand.textContent.trim());
+    ok(brandA && brandA.querySelector('img.brand-logo[alt="DigiÉire"]') && !brandA.textContent.trim(),
+       'header shows the DigiÉire logo without a caption');
     const fb=d.querySelector('.foot-brand');
     ok(fb && fb.textContent.trim()==='DigiÉire Lab',
        'the footer names the lab in one line',fb&&fb.textContent.trim());
     ok(fb && !/Project/.test(fb.textContent),'and does not call it a project');
-    ok(fb && fb.textContent.trim().endsWith(brand.textContent.trim()),
-       'footer brand matches the logo',fb&&fb.textContent.replace(/\s+/g,' ').trim());
     ok(!/What is published, and what is not/.test(d.body.textContent),
        'publication notice dropped');
     ok(!/Figures are generated from the project's own analysis code/.test(d.body.textContent),
