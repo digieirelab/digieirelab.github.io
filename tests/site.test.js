@@ -115,9 +115,10 @@ const PAGES=[['index.html','Project DigiÉire'],
       ok(secs.length===2,'a collaboration section and an acknowledgements one',secs.length);
       const collab=secs[0];
       ok(/Collaboration/.test(collab.textContent)&&/GLOWB Project/.test(collab.textContent)
-         &&/The Atlantic Edge/.test(collab.textContent),'names the collaborators',
+         &&/The Atlantic Edge/.test(collab.textContent)
+         &&/Visual Intelligence Lab/.test(collab.textContent),'names the collaborators',
          collab.textContent.replace(/\s+/g,' ').trim().slice(0,140));
-      ok(collab.querySelectorAll('.ack-item').length===2,'two collaborators',
+      ok(collab.querySelectorAll('.ack-item').length===3,'three collaborators',
          collab.querySelectorAll('.ack-item').length);
       ok(!collab.querySelector('h2'),'no heading above the collaborators');
       ok(!/Working with/.test(d.body.textContent),'"Working with" dropped');
